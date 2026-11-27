@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Abdullah Al Fahad — Portfolio</title>
+  <script>
+    // Apply theme immediately to prevent flash of unstyled content
+    (function () {
+      const savedTheme = localStorage.getItem("fahad_portfolio_theme");
+      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Roboto', 'sans-serif'],
+          },
+          colors: {
+            bgMain: '#F8FAFC',
+            textPrimary: '#0F172A',
+            textSecondary: '#475569',
+            accent: '#0D9488',
+            accentHover: '#0F766E',
+            borderSubtle: '#E2E8F0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .admin-only {
+      display: none;
+    }
+    body.admin-active .admin-only {
+      display: inline-flex;
+    }
+    body.admin-active .admin-block {
+      display: block;
+    }
+    .admin-block {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100 antialiased selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900 dark:selection:text-teal-100 transition-colors duration-200">
+
+  <!-- Admin Control Bar (Visible only when unlocked) -->
+  <div id="adminBar" class="admin-block sticky top-0 z-50 bg-slate-900 text-white px-4 py-2.5 shadow-md border-b border-slate-700">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+        <span class="font-heading font-semibold tracking-wide">Admin Mode Active</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="copyConfigForCode()" class="px-3 py-1.5 rounded bg-teal-600 hover:bg-teal-500 text-white font-medium transition text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Copy for Code
+        </button>
+        <button onclick="exportJSON()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-medium transition text-xs">
+          Export JSON
+        </button>
+        <label class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-medium transition text-xs cursor-pointer">
+          Import JSON
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+        <button onclick="resetLocalDraft()" class="px-3 py-1.5 rounded bg-amber-600/80 hover:bg-amber-600 text-white font-medium transition text-xs" title="Discard unsaved browser edits and revert to code defaults">
+          Sync from Code
+        </button>
+        <button onclick="changePin()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-medium transition text-xs">
+          Change PIN
+        </button>
+        <button onclick="lockAdmin()" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-medium transition text-xs">
+          Exit Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#F8FAFC]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-[#E2E8F0] dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" id="navName" class="font-heading font-bold text-lg text-[#0F172A] dark:text-white tracking-tight">
+        Md. Abdullah Al Fahad
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#475569] dark:text-slate-400">
+        <a href="#projects" class="hover:text-[#0D9488] dark:hover:text-teal-400 transition">Projects</a>
+        <a href="#sectors" class="hover:text-[#0D9488] dark:hover:text-teal-400 transition">Domain Focus</a>
+        <a href="#skills" class="hover:text-[#0D9488] dark:hover:text-teal-400 transition">Skills</a>
+        <a href="#milestones" class="hover:text-[#0D9488] dark:hover:text-teal-400 transition">Milestones</a>
+        <a href="#contact" class="hover:text-[#0D9488] dark:hover:text-teal-400 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button -->
+        <button onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode" class="p-2 rounded-lg text-[#475569] dark:text-slate-400 hover:text-[#0D9488] dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Admin Lock Toggle -->
+        <button onclick="toggleAdminAuth()" id="adminToggleBtn" title="Manage Portfolio" class="p-2 rounded-lg text-[#475569] dark:text-slate-400 hover:text-[#0D9488] dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="lockIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6">
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-12 items-center border-b border-[#E2E8F0] dark:border-slate-800">
+      <div class="md:col-span-7 space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <h1 id="heroName" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-tight">
+              Md. Abdullah Al Fahad
+            </h1>
+            <button onclick="openProfileModal()" class="admin-only items-center gap-1 px-2.5 py-1 text-xs font-medium rounded bg-teal-50 dark:bg-teal-950/60 text-[#0D9488] dark:text-teal-400 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-900/60">
+              Edit Profile
+            </button>
+          </div>
+          <p id="heroTagline" class="text-lg sm:text-xl font-heading font-semibold text-[#0D9488] dark:text-teal-400">
+            Industrial & Production Engineering Undergrad
+          </p>
+        </div>
+
+        <p id="heroBio" class="text-base sm:text-lg text-[#475569] dark:text-slate-400 leading-relaxed max-w-2xl">
+          Passionate about data-driven decision making, lean manufacturing systems, and supply chain optimization. Exploring practical solutions across industrial operations and FMCG sectors.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white font-heading font-semibold text-sm shadow-sm transition">
+            View Projects
+          </a>
+          <button onclick="handleCvClick()" id="cvBtn" class="px-6 py-3 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-100 border border-[#E2E8F0] dark:border-slate-800 font-heading font-semibold text-sm transition">
+            Download CV
+          </button>
+          <button onclick="openCvModal()" class="admin-only items-center gap-1 px-3 py-2 text-xs font-medium rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+            Manage CV
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Photo -->
+      <div class="md:col-span-5 flex flex-col items-center">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-2xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 shadow-sm overflow-hidden flex items-center justify-center">
+          <img id="heroPhoto" src="" alt="Profile Photo" class="hidden w-full h-full object-cover" />
+          <div id="heroPhotoPlaceholder" class="flex flex-col items-center justify-center text-center p-6 text-[#475569] dark:text-slate-400">
+            <div class="w-20 h-20 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 text-slate-400 dark:text-slate-500">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-400 dark:text-slate-500">Profile Photo</span>
+          </div>
+        </div>
+        <button onclick="openPhotoModal()" class="admin-only mt-3 items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-[#0F172A] dark:text-slate-200 hover:border-[#0D9488] transition">
+          Upload / Change Photo
+        </button>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-16 md:py-20 border-b border-[#E2E8F0] dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Featured Projects</h2>
+          <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Applied engineering, data analysis, and operational case studies.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openCategoryModal()" class="admin-only items-center gap-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-xs font-semibold text-[#0F172A] dark:text-slate-200 hover:border-[#0D9488]">
+            + Manage Categories
+          </button>
+          <button onclick="openProjectModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
+            + Add Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div id="projectFilterBar" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="projectsEmpty" class="hidden bg-white dark:bg-slate-900 border border-dashed border-[#E2E8F0] dark:border-slate-800 rounded-xl p-12 text-center">
+        <p class="text-[#475569] dark:text-slate-400 text-sm font-medium">No projects uploaded yet. Check back soon!</p>
+      </div>
+    </section>
+
+    <!-- Domain & Sector Focus Section -->
+    <section id="sectors" class="py-16 md:py-20 border-b border-[#E2E8F0] dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Sector & Domain Focus</h2>
+          <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Specialized initiatives across FMCG, Supply Chain, and Industrial Engineering domains.</p>
+        </div>
+        <button onclick="openSectorModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
+          + Add Sector Focus
+        </button>
+      </div>
+
+      <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <div id="sectorsEmpty" class="hidden bg-white dark:bg-slate-900 border border-dashed border-[#E2E8F0] dark:border-slate-800 rounded-xl p-12 text-center">
+        <p class="text-[#475569] dark:text-slate-400 text-sm font-medium">Sector-specific initiatives and domain work will be highlighted here.</p>
+      </div>
+    </section>
+
+    <!-- Skills & Tools Section -->
+    <section id="skills" class="py-16 md:py-20 border-b border-[#E2E8F0] dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Skills & Tools</h2>
+          <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Technical competencies, analytical software, and operational methodologies.</p>
+        </div>
+        <button onclick="openSkillCategoryModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
+          + Add Skill Category
+        </button>
+      </div>
+
+      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div id="skillsEmpty" class="hidden bg-white dark:bg-slate-900 border border-dashed border-[#E2E8F0] dark:border-slate-800 rounded-xl p-12 text-center">
+        <p class="text-[#475569] dark:text-slate-400 text-sm font-medium">Skills & tools will be listed here soon.</p>
+      </div>
+    </section>
+
+    <!-- Milestones & Certifications Section -->
+    <section id="milestones" class="py-16 md:py-20 border-b border-[#E2E8F0] dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Milestones & Certifications</h2>
+          <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Workshops, case competitions, certifications, and academic highlights.</p>
+        </div>
+        <button onclick="openMilestoneModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
+          + Add Milestone
+        </button>
+      </div>
+
+      <div id="milestonesTimeline" class="relative border-l-2 border-[#E2E8F0] dark:border-slate-800 ml-3 space-y-8"></div>
+
+      <div id="milestonesEmpty" class="hidden bg-white dark:bg-slate-900 border border-dashed border-[#E2E8F0] dark:border-slate-800 rounded-xl p-12 text-center">
+        <p class="text-[#475569] dark:text-slate-400 text-sm font-medium">Milestones, workshops, and certifications will be updated soon.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section (Links Only) -->
+    <section id="contact" class="py-16 md:py-20 max-w-xl mx-auto text-center">
+      <div class="space-y-4">
+        <div class="flex items-center justify-center gap-3">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Get in Touch</h2>
+          <button onclick="openContactEditModal()" class="admin-only items-center gap-1 px-2.5 py-1 text-xs font-medium rounded bg-teal-50 dark:bg-teal-950/60 text-[#0D9488] dark:text-teal-400 border border-teal-200 dark:border-teal-800">
+            Edit Links
+          </button>
+        </div>
+        <p class="text-sm text-[#475569] dark:text-slate-400 leading-relaxed">
+          Open to internships, research collaborations, industrial projects, and networking opportunities.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-6 pt-4 text-sm">
+          <a id="contactEmailLink" href="mailto:fahad@example.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 font-medium text-[#0F172A] dark:text-slate-100 hover:border-[#0D9488] dark:hover:border-teal-500 hover:text-[#0D9488] dark:hover:text-teal-400 shadow-xs transition">
+            <span class="w-6 h-6 rounded bg-teal-50 dark:bg-teal-950 text-[#0D9488] dark:text-teal-400 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </span>
+            <span id="contactEmailText">fahad@example.com</span>
+          </a>
+          <a id="contactLinkedinLink" href="https://linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 font-medium text-[#0F172A] dark:text-slate-100 hover:border-[#0D9488] dark:hover:border-teal-500 hover:text-[#0D9488] dark:hover:text-teal-400 shadow-xs transition">
+            <span class="w-6 h-6 rounded bg-teal-50 dark:bg-teal-950 text-[#0D9488] dark:text-teal-400 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </span>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#E2E8F0] dark:border-slate-800 py-8 text-center text-xs text-[#475569] dark:text-slate-500">
+    <p>&copy; <span id="footerYear"></span> <span id="footerName">Md. Abdullah Al Fahad</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-lg border border-slate-700 transition"></div>
+
+  <!-- Generic Modal Backdrop -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modalContent" class="bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // START: PASTE YOUR PORTFOLIO DATA BELOW (REPLACE THIS ENTIRE OBJECT)
+    // =========================================================================
+    const PORTFOLIO_CONFIG = {
+      pin: "1234",
+      profile: {
+        name: "Md. Abdullah Al Fahad",
+        tagline: "Industrial & Production Engineering Undergrad",
+        bio: "Passionate about data-driven decision making, lean manufacturing systems, and supply chain optimization. Exploring practical solutions across industrial operations and FMCG sectors.",
+        photo: "",
+        cvUrl: "",
+        cvName: ""
+      },
+      contact: {
+        email: "fahad@example.com",
+        linkedin: "https://linkedin.com"
+      },
+      categories: ["All", "Data & Excel", "CAD & Design", "Case Studies"],
+      projects: [],
+      sectors: [],
+      skillCategories: [],
+      milestones: []
+    };
+    // =========================================================================
+    // END: PASTE YOUR PORTFOLIO DATA ABOVE
+    // =========================================================================
+
+    const STORAGE_KEY = "fahad_portfolio_state_v2";
+    const THEME_KEY = "fahad_portfolio_theme";
+    let isAdmin = false;
+    let activeCategory = "All";
+
+    // Theme Management (Defaults to System Settings)
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+
+    // Listen for live system theme changes if user hasn't explicitly overridden it
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      if (!localStorage.getItem(THEME_KEY)) {
+        if (e.matches) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }
+    });
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          console.error("Failed to parse saved state:", e);
+        }
+      }
+      return JSON.parse(JSON.stringify(PORTFOLIO_CONFIG));
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    // Shared input class string for modals
+    const inputCls = "w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0F172A] dark:text-slate-100 focus:outline-none focus:border-[#0D9488]";
+
+    // Admin Authentication
+    function toggleAdminAuth() {
+      if (isAdmin) {
+        lockAdmin();
+        return;
+      }
+      openModal(`
+        <h3 class="text-lg font-bold mb-2">Unlock Admin Mode</h3>
+        <p class="text-xs text-[#475569] dark:text-slate-400 mb-4">Enter your PIN to edit portfolio content (Default PIN: 1234).</p>
+        <form onsubmit="verifyPin(event)" class="space-y-4">
+          <input id="pinInput" type="password" required autofocus placeholder="Enter PIN" class="${inputCls}" />
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg hover:bg-[#0F766E]">Unlock</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const input = document.getElementById("pinInput").value;
+      if (input === state.pin) {
+        isAdmin = true;
+        document.body.classList.add("admin-active");
+        closeModal();
+        showToast("Admin Mode unlocked.");
+      } else {
+        showToast("Incorrect PIN.");
+      }
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      document.body.classList.remove("admin-active");
+      showToast("Exited Admin Mode.");
+    }
+
+    function changePin() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Change Admin PIN</h3>
+        <form onsubmit="saveNewPin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">New PIN</label>
+            <input id="newPinInput" type="text" required minlength="4" placeholder="Enter new PIN" class="${inputCls}" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save PIN</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewPin(e) {
+      e.preventDefault();
+      state.pin = document.getElementById("newPinInput").value.trim();
+      saveState();
+      closeModal();
+      showToast("PIN updated! Remember to click 'Copy for Code' to save permanently.");
+    }
+
+    // Export, Copy for Code & Import
+    function copyConfigForCode() {
+      const codeSnippet = `const PORTFOLIO_CONFIG = ${JSON.stringify(state, null, 2)};`;
+      navigator.clipboard.writeText(codeSnippet).then(() => {
+        showToast("Copied! Paste it over PORTFOLIO_CONFIG in index.html to make permanent.");
+      }).catch(() => {
+        openModal(`
+          <h3 class="text-lg font-bold mb-2">Copy Configuration Code</h3>
+          <p class="text-xs text-[#475569] dark:text-slate-400 mb-3">Copy the code below and replace <code>const PORTFOLIO_CONFIG = ...;</code> in your <code>index.html</code> file:</p>
+          <textarea readonly rows="10" class="w-full p-3 text-xs font-mono bg-slate-50 dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 rounded-lg">${codeSnippet}</textarea>
+          <div class="flex justify-end mt-3">
+            <button onclick="closeModal()" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Done</button>
+          </div>
+        `);
+      });
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "portfolio-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported portfolio-data.json");
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = parsed;
+          saveState();
+          showToast("Portfolio data imported successfully.");
+        } catch (err) {
+          showToast("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetLocalDraft() {
+      if (confirm("Reset browser draft to match the hardcoded PORTFOLIO_CONFIG in index.html?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(PORTFOLIO_CONFIG));
+        renderAll();
+        showToast("Synced with index.html code.");
+      }
+    }
+
+    // Modal Helpers
+    function openModal(html) {
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    // Profile, Photo & CV Editing
+    function openProfileModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Edit Profile Details</h3>
+        <form onsubmit="saveProfile(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Full Name</label>
+            <input id="editName" type="text" value="${escapeHtml(state.profile.name)}" required class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Tagline / Role</label>
+            <input id="editTagline" type="text" value="${escapeHtml(state.profile.tagline)}" required class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Short Bio</label>
+            <textarea id="editBio" rows="3" required class="${inputCls}">${escapeHtml(state.profile.bio)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Changes</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.profile.name = document.getElementById("editName").value.trim();
+      state.profile.tagline = document.getElementById("editTagline").value.trim();
+      state.profile.bio = document.getElementById("editBio").value.trim();
+      saveState();
+      closeModal();
+      showToast("Profile updated.");
+    }
+
+    function openPhotoModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Update Profile Photo</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Upload Image File</label>
+            <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full text-xs text-[#475569] dark:text-slate-400" />
+          </div>
+          <div class="text-center text-xs text-slate-400">— OR —</div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Paste Image URL</label>
+            <input id="photoUrlInput" type="url" value="${escapeHtml(state.profile.photo.startsWith('data:') ? '' : state.profile.photo)}" placeholder="https://..." class="${inputCls}" />
+          </div>
+          <div class="flex justify-between pt-2">
+            <button type="button" onclick="removePhoto()" class="px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg">Remove Photo</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+              <button type="button" onclick="savePhotoUrl()" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save URL</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.profile.photo = ev.target.result;
+        saveState();
+        closeModal();
+        showToast("Profile photo uploaded.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function savePhotoUrl() {
+      state.profile.photo = document.getElementById("photoUrlInput").value.trim();
+      saveState();
+      closeModal();
+      showToast("Profile photo updated.");
+    }
+
+    function removePhoto() {
+      state.profile.photo = "";
+      saveState();
+      closeModal();
+      showToast("Profile photo removed.");
+    }
+
+    function handleCvClick() {
+      if (!state.profile.cvUrl) {
+        showToast("CV Coming Soon!");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = state.profile.cvUrl;
+      a.target = "_blank";
+      if (state.profile.cvUrl.startsWith("data:")) {
+        a.download = state.profile.cvName || "CV.pdf";
+      }
+      a.click();
+    }
+
+    function openCvModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Manage CV / Resume</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Upload PDF File</label>
+            <input type="file" accept=".pdf" onchange="handleCvUpload(event)" class="w-full text-xs text-[#475569] dark:text-slate-400" />
+          </div>
+          <div class="text-center text-xs text-slate-400">— OR —</div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Google Drive / External CV Link</label>
+            <input id="cvUrlInput" type="url" value="${escapeHtml(state.profile.cvUrl.startsWith('data:') ? '' : state.profile.cvUrl)}" placeholder="https://drive.google.com/..." class="${inputCls}" />
+          </div>
+          <div class="flex justify-between pt-2">
+            <button type="button" onclick="removeCv()" class="px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg">Clear CV</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+              <button type="button" onclick="saveCvUrl()" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Link</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function handleCvUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.profile.cvUrl = ev.target.result;
+        state.profile.cvName = file.name;
+        saveState();
+        closeModal();
+        showToast("CV PDF uploaded.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCvUrl() {
+      state.profile.cvUrl = document.getElementById("cvUrlInput").value.trim();
+      state.profile.cvName = "CV.pdf";
+      saveState();
+      closeModal();
+      showToast("CV link saved.");
+    }
+
+    function removeCv() {
+      state.profile.cvUrl = "";
+      state.profile.cvName = "";
+      saveState();
+      closeModal();
+      showToast("CV cleared.");
+    }
+
+    // Categories & Projects
+    function openCategoryModal() {
+      const listHtml = state.categories.filter(c => c !== "All").map((cat) => `
+        <div class="flex items-center justify-between py-2 px-3 bg-slate-50 dark:bg-slate-800 rounded-lg border border-[#E2E8F0] dark:border-slate-700">
+          <span class="text-xs font-medium">${escapeHtml(cat)}</span>
+          <button onclick="deleteCategory('${escapeHtml(cat)}')" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+        </div>
+      `).join("");
+
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Manage Project Categories</h3>
+        <form onsubmit="addCategory(event)" class="flex gap-2 mb-4">
+          <input id="newCatInput" type="text" required placeholder="e.g., Supply Chain, Lean 5S" class="${inputCls}" />
+          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Add</button>
+        </form>
+        <div class="space-y-2 max-h-60 overflow-y-auto">${listHtml}</div>
+        <div class="flex justify-end mt-4">
+          <button onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Close</button>
+        </div>
+      `);
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const val = document.getElementById("newCatInput").value.trim();
+      if (val && !state.categories.includes(val)) {
+        state.categories.push(val);
+        saveState();
+        openCategoryModal();
+      }
+    }
+
+    function deleteCategory(cat) {
+      state.categories = state.categories.filter(c => c !== cat);
+      if (activeCategory === cat) activeCategory = "All";
+      saveState();
+      openCategoryModal();
+    }
+
+    function openProjectModal(index = null) {
+      const isEdit = index !== null;
+      const p = isEdit ? state.projects[index] : {
+        title: "",
+        category: state.categories[1] || "General",
+        image: "",
+        tools: [],
+        impact: "",
+        caseStudy: "",
+        liveLink: ""
+      };
+
+      const catOptions = state.categories.filter(c => c !== "All").map(c =>
+        `<option value="${escapeHtml(c)}" ${p.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`
+      ).join("");
+
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Project" : "Add New Project"}</h3>
+        <form onsubmit="saveProject(event, ${index})" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Project Title *</label>
+            <input id="projTitle" type="text" required value="${escapeHtml(p.title)}" class="${inputCls}" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Category *</label>
+              <select id="projCat" class="${inputCls}">
+                ${catOptions}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tools / Tags (comma-separated)</label>
+              <input id="projTools" type="text" value="${escapeHtml(p.tools.join(', '))}" placeholder="Excel, AutoCAD, Lean 5S" class="${inputCls}" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Thumbnail Image (Upload or URL)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="file" accept="image/*" onchange="handleProjImgUpload(event)" class="text-xs text-[#475569] dark:text-slate-400" />
+              <input id="projImgUrl" type="text" value="${escapeHtml(p.image)}" placeholder="Or paste image URL" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Result / Impact Summary (1–2 lines) *</label>
+            <input id="projImpact" type="text" required value="${escapeHtml(p.impact)}" placeholder="Reduced line downtime by 18% using time-motion study." class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Detailed Case Study</label>
+            <textarea id="projCase" rows="4" placeholder="Problem statement, methodology, analysis, and outcome..." class="${inputCls}">${escapeHtml(p.caseStudy)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Live / External Link (Optional)</label>
+            <input id="projLink" type="url" value="${escapeHtml(p.liveLink)}" placeholder="https://..." class="${inputCls}" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Project</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleProjImgUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("projImgUrl").value = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProject(e, index) {
+      e.preventDefault();
+      const obj = {
+        title: document.getElementById("projTitle").value.trim(),
+        category: document.getElementById("projCat").value,
+        image: document.getElementById("projImgUrl").value.trim(),
+        tools: document.getElementById("projTools").value.split(",").map(t => t.trim()).filter(Boolean),
+        impact: document.getElementById("projImpact").value.trim(),
+        caseStudy: document.getElementById("projCase").value.trim(),
+        liveLink: document.getElementById("projLink").value.trim()
+      };
+      if (index !== null) {
+        state.projects[index] = obj;
+      } else {
+        state.projects.unshift(obj);
+      }
+      saveState();
+      closeModal();
+      showToast("Project saved.");
+    }
+
+    function deleteProject(index) {
+      if (confirm("Delete this project?")) {
+        state.projects.splice(index, 1);
+        saveState();
+        showToast("Project deleted.");
+      }
+    }
+
+    function viewProjectDetails(index) {
+      const p = state.projects[index];
+      const tagsHtml = p.tools.map(t => `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-teal-50 dark:bg-teal-950/70 text-[#0D9488] dark:text-teal-400">${escapeHtml(t)}</span>`).join("");
+      openModal(`
+        <div class="space-y-4">
+          ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-52 object-cover rounded-xl border border-[#E2E8F0] dark:border-slate-800" />` : ""}
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-teal-400">${escapeHtml(p.category)}</span>
+            <h3 class="text-xl font-bold mt-1">${escapeHtml(p.title)}</h3>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-[#E2E8F0] dark:border-slate-700">
+            <span class="text-xs font-bold block mb-1">Key Result / Impact</span>
+            <p class="text-sm text-[#475569] dark:text-slate-300">${escapeHtml(p.impact)}</p>
+          </div>
+          ${p.caseStudy ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider mb-1.5">Case Study Details</h4>
+              <p class="text-sm text-[#475569] dark:text-slate-300 whitespace-pre-line leading-relaxed">${escapeHtml(p.caseStudy)}</p>
+            </div>
+          ` : ""}
+          ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${tagsHtml}</div>` : ""}
+          <div class="flex items-center justify-between pt-4 border-t border-[#E2E8F0] dark:border-slate-800">
+            ${p.liveLink ? `<a href="${escapeHtml(p.liveLink)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E]">Open External Link &rarr;</a>` : `<span></span>`}
+            <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // Sector & Domain Focus
+    function openSectorModal(index = null) {
+      const isEdit = index !== null;
+      const s = isEdit ? state.sectors[index] : {
+        sectorName: "",
+        focusArea: "",
+        initiatives: "",
+        link: ""
+      };
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Sector Focus" : "Add Sector / Domain Focus"}</h3>
+        <form onsubmit="saveSector(event, ${index})" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Sector / Industry Name *</label>
+            <input id="secName" type="text" required value="${escapeHtml(s.sectorName)}" placeholder="e.g., FMCG Supply Chain & Distribution" class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Focus Area / Role *</label>
+            <input id="secRole" type="text" required value="${escapeHtml(s.focusArea)}" placeholder="e.g., Inventory Optimization & Demand Forecasting" class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Key Initiatives / Work Done *</label>
+            <textarea id="secWork" rows="4" required placeholder="Describe your work, plant visits, research, or process improvements in this sector..." class="${inputCls}">${escapeHtml(s.initiatives)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Related Document / Link (Optional)</label>
+            <input id="secLink" type="url" value="${escapeHtml(s.link)}" placeholder="https://..." class="${inputCls}" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Sector</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveSector(e, index) {
+      e.preventDefault();
+      const obj = {
+        sectorName: document.getElementById("secName").value.trim(),
+        focusArea: document.getElementById("secRole").value.trim(),
+        initiatives: document.getElementById("secWork").value.trim(),
+        link: document.getElementById("secLink").value.trim()
+      };
+      if (index !== null) {
+        state.sectors[index] = obj;
+      } else {
+        state.sectors.push(obj);
+      }
+      saveState();
+      closeModal();
+      showToast("Sector focus saved.");
+    }
+
+    function deleteSector(index) {
+      if (confirm("Delete this sector entry?")) {
+        state.sectors.splice(index, 1);
+        saveState();
+        showToast("Sector deleted.");
+      }
+    }
+
+    // Skills & Tools
+    function openSkillCategoryModal(index = null) {
+      const isEdit = index !== null;
+      const cat = isEdit ? state.skillCategories[index] : { title: "", skills: [] };
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Skill Category" : "Add Skill Category"}</h3>
+        <form onsubmit="saveSkillCategory(event, ${index})" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category Title *</label>
+            <input id="skillCatTitle" type="text" required value="${escapeHtml(cat.title)}" placeholder="e.g., Data & Analytics" class="${inputCls}" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Category</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveSkillCategory(e, index) {
+      e.preventDefault();
+      const title = document.getElementById("skillCatTitle").value.trim();
+      if (index !== null) {
+        state.skillCategories[index].title = title;
+      } else {
+        state.skillCategories.push({ title, skills: [] });
+      }
+      saveState();
+      closeModal();
+      showToast("Skill category saved.");
+    }
+
+    function deleteSkillCategory(index) {
+      if (confirm("Delete this skill category and all skills inside it?")) {
+        state.skillCategories.splice(index, 1);
+        saveState();
+        showToast("Skill category deleted.");
+      }
+    }
+
+    function openAddSkillModal(catIndex) {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Add Skills to "${escapeHtml(state.skillCategories[catIndex].title)}"</h3>
+        <form onsubmit="addSkillsToCategory(event, ${catIndex})" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Skill Name(s) — separate multiple with commas</label>
+            <input id="newSkillNames" type="text" required autofocus placeholder="e.g., Excel (Pivot Tables), Power BI, SQL" class="${inputCls}" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Add Skill(s)</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function addSkillsToCategory(e, catIndex) {
+      e.preventDefault();
+      const raw = document.getElementById("newSkillNames").value;
+      const items = raw.split(",").map(s => s.trim()).filter(Boolean);
+      state.skillCategories[catIndex].skills.push(...items);
+      saveState();
+      closeModal();
+      showToast("Skill(s) added.");
+    }
+
+    function removeSkillBadge(catIndex, skillIndex) {
+      state.skillCategories[catIndex].skills.splice(skillIndex, 1);
+      saveState();
+    }
+
+    // Milestones & Certifications
+    function openMilestoneModal(index = null) {
+      const isEdit = index !== null;
+      const m = isEdit ? state.milestones[index] : { year: "", title: "", organization: "", description: "" };
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Milestone" : "Add Milestone / Certification"}</h3>
+        <form onsubmit="saveMilestone(event, ${index})" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Year / Date *</label>
+              <input id="msYear" type="text" required value="${escapeHtml(m.year)}" placeholder="e.g., 2026" class="${inputCls}" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold mb-1">Title *</label>
+              <input id="msTitle" type="text" required value="${escapeHtml(m.title)}" placeholder="e.g., Lean Six Sigma Yellow Belt" class="${inputCls}" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Organization / Event *</label>
+            <input id="msOrg" type="text" required value="${escapeHtml(m.organization)}" placeholder="e.g., BUET / IPE Club" class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Short Description</label>
+            <textarea id="msDesc" rows="3" placeholder="Brief summary of achievement or takeaway..." class="${inputCls}">${escapeHtml(m.description)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Milestone</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveMilestone(e, index) {
+      e.preventDefault();
+      const obj = {
+        year: document.getElementById("msYear").value.trim(),
+        title: document.getElementById("msTitle").value.trim(),
+        organization: document.getElementById("msOrg").value.trim(),
+        description: document.getElementById("msDesc").value.trim()
+      };
+      if (index !== null) {
+        state.milestones[index] = obj;
+      } else {
+        state.milestones.unshift(obj);
+      }
+      saveState();
+      closeModal();
+      showToast("Milestone saved.");
+    }
+
+    function deleteMilestone(index) {
+      if (confirm("Delete this milestone?")) {
+        state.milestones.splice(index, 1);
+        saveState();
+        showToast("Milestone deleted.");
+      }
+    }
+
+    // Contact Links
+    function openContactEditModal() {
+      openModal(`
+        <h3 class="text-lg font-bold mb-4">Edit Contact Links</h3>
+        <form onsubmit="saveContactLinks(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Email Address</label>
+            <input id="editEmail" type="email" required value="${escapeHtml(state.contact.email)}" class="${inputCls}" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">LinkedIn Profile URL</label>
+            <input id="editLinkedin" type="url" required value="${escapeHtml(state.contact.linkedin)}" class="${inputCls}" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Links</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveContactLinks(e) {
+      e.preventDefault();
+      state.contact.email = document.getElementById("editEmail").value.trim();
+      state.contact.linkedin = document.getElementById("editLinkedin").value.trim();
+      saveState();
+      closeModal();
+      showToast("Contact links updated.");
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Render Engine
+    function renderAll() {
+      // Profile
+      document.getElementById("navName").textContent = state.profile.name;
+      document.getElementById("heroName").textContent = state.profile.name;
+      document.getElementById("footerName").textContent = state.profile.name;
+      document.getElementById("heroTagline").textContent = state.profile.tagline;
+      document.getElementById("heroBio").textContent = state.profile.bio;
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+      const photoEl = document.getElementById("heroPhoto");
+      const photoPlaceholder = document.getElementById("heroPhotoPlaceholder");
+      if (state.profile.photo) {
+        photoEl.src = state.profile.photo;
+        photoEl.classList.remove("hidden");
+        photoPlaceholder.classList.add("hidden");
+      } else {
+        photoEl.classList.add("hidden");
+        photoPlaceholder.classList.remove("hidden");
+      }
+
+      // Contact
+      const emailLink = document.getElementById("contactEmailLink");
+      emailLink.href = `mailto:${state.contact.email}`;
+      document.getElementById("contactEmailText").textContent = state.contact.email;
+      const liLink = document.getElementById("contactLinkedinLink");
+      liLink.href = state.contact.linkedin;
+
+      // Filter Bar
+      const filterBar = document.getElementById("projectFilterBar");
+      filterBar.innerHTML = state.categories.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button onclick="setFilter('${escapeHtml(cat)}')" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${
+            active
+              ? "bg-[#0D9488] text-white shadow-xs"
+              : "bg-white dark:bg-slate-900 text-[#475569] dark:text-slate-300 border border-[#E2E8F0] dark:border-slate-800 hover:border-[#0D9488] dark:hover:border-teal-500"
+          }">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join("");
+
+      // Projects
+      const filteredProjects = state.projects
+        .map((p, idx) => ({ ...p, _idx: idx }))
+        .filter(p => activeCategory === "All" || p.category === activeCategory);
+
+      const projectsGrid = document.getElementById("projectsGrid");
+      const projectsEmpty = document.getElementById("projectsEmpty");
+
+      if (filteredProjects.length === 0) {
+        projectsGrid.innerHTML = "";
+        projectsEmpty.classList.remove("hidden");
+      } else {
+        projectsEmpty.classList.add("hidden");
+        projectsGrid.innerHTML = filteredProjects.map(p => `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-md hover:border-teal-200 dark:hover:border-teal-800 transition flex flex-col justify-between group">
+            <div onclick="viewProjectDetails(${p._idx})" class="cursor-pointer">
+              ${p.image
+                ? `<div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-[#E2E8F0] dark:border-slate-800"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>`
+                : `<div class="h-36 bg-slate-50 dark:bg-slate-800/60 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-center text-xs font-medium text-slate-400 dark:text-slate-500">${escapeHtml(p.category)}</div>`
+              }
+              <div class="p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0D9488] dark:text-teal-400">${escapeHtml(p.category)}</span>
+                </div>
+                <h3 class="text-lg font-bold text-[#0F172A] dark:text-white group-hover:text-[#0D9488] dark:group-hover:text-teal-400 transition">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-[#475569] dark:text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(p.impact)}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${p.tools.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-300 text-[11px] font-medium">${escapeHtml(t)}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 bg-slate-50/70 dark:bg-slate-800/40 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
+              <button onclick="viewProjectDetails(${p._idx})" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">View Case Study &rarr;</button>
+              <div class="admin-only items-center gap-2">
+                <button onclick="openProjectModal(${p._idx})" class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
+                <button onclick="deleteProject(${p._idx})" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Sectors
+      const sectorsGrid = document.getElementById("sectorsGrid");
+      const sectorsEmpty = document.getElementById("sectorsEmpty");
+      if (state.sectors.length === 0) {
+        sectorsGrid.innerHTML = "";
+        sectorsEmpty.classList.remove("hidden");
+      } else {
+        sectorsEmpty.classList.add("hidden");
+        sectorsGrid.innerHTML = state.sectors.map((s, idx) => `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/70 text-[#0D9488] dark:text-teal-400 text-xs font-bold">${escapeHtml(s.sectorName)}</span>
+                <div class="admin-only items-center gap-2">
+                  <button onclick="openSectorModal(${idx})" class="text-xs text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
+                  <button onclick="deleteSector(${idx})" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+                </div>
+              </div>
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-white pt-1">${escapeHtml(s.focusArea)}</h3>
+              <p class="text-sm text-[#475569] dark:text-slate-400 leading-relaxed whitespace-pre-line">${escapeHtml(s.initiatives)}</p>
+            </div>
+            ${s.link ? `<div><a href="${escapeHtml(s.link)}" target="_blank" rel="noopener" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">View Related Work &rarr;</a></div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Skills
+      const skillsGrid = document.getElementById("skillsGrid");
+      const skillsEmpty = document.getElementById("skillsEmpty");
+      if (state.skillCategories.length === 0) {
+        skillsGrid.innerHTML = "";
+        skillsEmpty.classList.remove("hidden");
+      } else {
+        skillsEmpty.classList.add("hidden");
+        skillsGrid.innerHTML = state.skillCategories.map((cat, cIdx) => `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-slate-800 pb-3">
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-white">${escapeHtml(cat.title)}</h3>
+              <div class="admin-only items-center gap-2">
+                <button onclick="openAddSkillModal(${cIdx})" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">+ Skill</button>
+                <button onclick="openSkillCategoryModal(${cIdx})" class="text-xs text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
+                <button onclick="deleteSkillCategory(${cIdx})" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Del</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${cat.skills.length === 0
+                ? `<span class="text-xs text-slate-400 dark:text-slate-500 italic">No skills added yet.</span>`
+                : cat.skills.map((sk, sIdx) => `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700">
+                    ${escapeHtml(sk)}
+                    <button onclick="removeSkillBadge(${cIdx}, ${sIdx})" class="admin-only text-rose-500 hover:text-rose-700 font-bold ml-1">&times;</button>
+                  </span>
+                `).join("")
+              }
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Milestones
+      const msTimeline = document.getElementById("milestonesTimeline");
+      const msEmpty = document.getElementById("milestonesEmpty");
+      if (state.milestones.length === 0) {
+        msTimeline.innerHTML = "";
+        msTimeline.classList.add("hidden");
+        msEmpty.classList.remove("hidden");
+      } else {
+        msEmpty.classList.add("hidden");
+        msTimeline.classList.remove("hidden");
+        msTimeline.innerHTML = state.milestones.map((m, idx) => `
+          <div class="relative pl-6">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#0D9488] border-4 border-[#F8FAFC] dark:border-slate-950"></span>
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-xs space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#0D9488] dark:text-teal-400">${escapeHtml(m.year)}</span>
+                <div class="admin-only items-center gap-2">
+                  <button onclick="openMilestoneModal(${idx})" class="text-xs text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
+                  <button onclick="deleteMilestone(${idx})" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+                </div>
+              </div>
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-white">${escapeHtml(m.title)}</h3>
+              <p class="text-xs font-medium text-[#475569] dark:text-slate-400">${escapeHtml(m.organization)}</p>
+              ${m.description ? `<p class="text-sm text-[#475569] dark:text-slate-400 pt-1 leading-relaxed">${escapeHtml(m.description)}</p>` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function setFilter(cat) {
+      activeCategory = cat;
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
