@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Md. Abdullah Al Fahad — Portfolio</title>
+  <meta name="description" content="Portfolio of Md. Abdullah Al Fahad — Industrial & Production Engineering: projects, skills, and milestones." />
   <script>
     // Apply theme immediately to prevent flash of unstyled content
     (function () {
-      const savedTheme = localStorage.getItem("fahad_portfolio_theme");
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("fahad_portfolio_theme"); } catch (e) {}
       const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
         document.documentElement.classList.add("dark");
@@ -16,85 +18,13 @@
       }
     })();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-            body: ['Roboto', 'sans-serif'],
-          },
-          colors: {
-            bgMain: '#F8FAFC',
-            textPrimary: '#0F172A',
-            textSecondary: '#475569',
-            accent: '#0D9488',
-            accentHover: '#0F766E',
-            borderSubtle: '#E2E8F0',
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Roboto', sans-serif;
-    }
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    .admin-only {
-      display: none;
-    }
-    body.admin-active .admin-only {
-      display: inline-flex;
-    }
-    body.admin-active .admin-block {
-      display: block;
-    }
-    .admin-block {
-      display: none;
-    }
-  </style>
+  <!-- Compiled Tailwind CSS (class list is fixed; editing config.json never needs a rebuild) -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-left-\[9px\]{left:-9px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.top-1\.5{top:.375rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-3{margin-bottom:.75rem}.mb-8{margin-bottom:2rem}.ml-3{margin-left:.75rem}.mt-1{margin-top:.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-20{height:5rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-44{height:11rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.w-10{width:2.5rem}.w-20{width:5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-xl{max-width:36rem}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#E2E8F0\]{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-\[\#F8FAFC\]{--tw-border-opacity:1;border-color:rgb(248 250 252/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.bg-\[\#0D9488\]{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-\[\#F8FAFC\]{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-\[\#F8FAFC\]\/90{background-color:rgba(248,250,252,.9)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-12{padding:3rem}.p-2{padding:.5rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.pl-6{padding-left:1.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-heading{font-family:Plus Jakarta Sans,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-\[\#0D9488\]{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-\[\#0F172A\]{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-\[\#475569\]{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}html{scroll-padding-top:5rem}body{font-family:Roboto,sans-serif}.font-heading,h1,h2,h3,h4{font-family:Plus Jakarta Sans,sans-serif}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}.selection\:bg-teal-100 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:bg-teal-100 ::selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:text-teal-900 ::-moz-selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.selection\:text-teal-900 ::selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.selection\:bg-teal-100::-moz-selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:bg-teal-100::selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:text-teal-900::-moz-selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.selection\:text-teal-900::selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.hover\:border-\[\#0D9488\]:hover{--tw-border-opacity:1;border-color:rgb(13 148 136/var(--tw-border-opacity,1))}.hover\:border-teal-200:hover{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.hover\:bg-\[\#0F766E\]:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-\[\#0D9488\]:hover{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-\[\#0D9488\]{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.dark\:border-slate-950:is(.dark *){--tw-border-opacity:1;border-color:rgb(2 6 23/var(--tw-border-opacity,1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.dark\:bg-slate-800\/40:is(.dark *){background-color:rgba(30,41,59,.4)}.dark\:bg-slate-800\/60:is(.dark *){background-color:rgba(30,41,59,.6)}.dark\:bg-slate-800\/70:is(.dark *){background-color:rgba(30,41,59,.7)}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.dark\:bg-slate-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.dark\:bg-slate-950\/90:is(.dark *){background-color:rgba(2,6,23,.9)}.dark\:bg-teal-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(4 47 46/var(--tw-bg-opacity,1))}.dark\:bg-teal-950\/70:is(.dark *){background-color:rgba(4,47,46,.7)}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.dark\:text-teal-400:is(.dark *){--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.dark\:selection\:bg-teal-900 :is(.dark *)::-moz-selection{--tw-bg-opacity:1;background-color:rgb(19 78 74/var(--tw-bg-opacity,1))}.dark\:selection\:bg-teal-900 :is(.dark *)::selection{--tw-bg-opacity:1;background-color:rgb(19 78 74/var(--tw-bg-opacity,1))}.dark\:selection\:text-teal-100 :is(.dark *)::-moz-selection{--tw-text-opacity:1;color:rgb(204 251 241/var(--tw-text-opacity,1))}.dark\:selection\:text-teal-100 :is(.dark *)::selection{--tw-text-opacity:1;color:rgb(204 251 241/var(--tw-text-opacity,1))}.dark\:selection\:bg-teal-900:is(.dark *)::-moz-selection{--tw-bg-opacity:1;background-color:rgb(19 78 74/var(--tw-bg-opacity,1))}.dark\:selection\:bg-teal-900:is(.dark *)::selection{--tw-bg-opacity:1;background-color:rgb(19 78 74/var(--tw-bg-opacity,1))}.dark\:selection\:text-teal-100:is(.dark *)::-moz-selection{--tw-text-opacity:1;color:rgb(204 251 241/var(--tw-text-opacity,1))}.dark\:selection\:text-teal-100:is(.dark *)::selection{--tw-text-opacity:1;color:rgb(204 251 241/var(--tw-text-opacity,1))}.dark\:hover\:border-teal-500:hover:is(.dark *){--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.dark\:hover\:border-teal-800:hover:is(.dark *){--tw-border-opacity:1;border-color:rgb(17 94 89/var(--tw-border-opacity,1))}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.dark\:hover\:text-teal-400:hover:is(.dark *){--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.group:hover .dark\:group-hover\:text-teal-400:is(.dark *){--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:h-72{height:18rem}.sm\:w-72{width:18rem}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-5{grid-column:span 5/span 5}.md\:col-span-7{grid-column:span 7/span 7}.md\:flex{display:flex}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:py-20{padding-top:5rem;padding-bottom:5rem}.md\:py-24{padding-top:6rem;padding-bottom:6rem}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:text-5xl{font-size:3rem;line-height:1}}</style>
 </head>
 <body class="bg-[#F8FAFC] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100 antialiased selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900 dark:selection:text-teal-100 transition-colors duration-200">
-
-  <!-- Admin Control Bar (Visible only when unlocked) -->
-  <div id="adminBar" class="admin-block sticky top-0 z-50 bg-slate-900 text-white px-4 py-2.5 shadow-md border-b border-slate-700">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
-        <span class="font-heading font-semibold tracking-wide">Admin Mode Active</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="copyConfigForCode()" class="px-3 py-1.5 rounded bg-teal-600 hover:bg-teal-500 text-white font-medium transition text-xs flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-          Copy for Code
-        </button>
-        <button onclick="exportJSON()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-medium transition text-xs">
-          Export JSON
-        </button>
-        <label class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-medium transition text-xs cursor-pointer">
-          Import JSON
-          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-        </label>
-        <button onclick="resetLocalDraft()" class="px-3 py-1.5 rounded bg-amber-600/80 hover:bg-amber-600 text-white font-medium transition text-xs" title="Discard unsaved browser edits and revert to code defaults">
-          Sync from Code
-        </button>
-        <button onclick="changePin()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-medium transition text-xs">
-          Change PIN
-        </button>
-        <button onclick="lockAdmin()" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-medium transition text-xs">
-          Exit Admin
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-[#F8FAFC]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-[#E2E8F0] dark:border-slate-800 transition-colors duration-200">
@@ -121,13 +51,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
-
-        <!-- Admin Lock Toggle -->
-        <button onclick="toggleAdminAuth()" id="adminToggleBtn" title="Manage Portfolio" class="p-2 rounded-lg text-[#475569] dark:text-slate-400 hover:text-[#0D9488] dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <svg id="lockIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-        </button>
       </div>
     </div>
   </header>
@@ -142,9 +65,6 @@
             <h1 id="heroName" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-tight">
               Md. Abdullah Al Fahad
             </h1>
-            <button onclick="openProfileModal()" class="admin-only items-center gap-1 px-2.5 py-1 text-xs font-medium rounded bg-teal-50 dark:bg-teal-950/60 text-[#0D9488] dark:text-teal-400 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-900/60">
-              Edit Profile
-            </button>
           </div>
           <p id="heroTagline" class="text-lg sm:text-xl font-heading font-semibold text-[#0D9488] dark:text-teal-400">
             Industrial & Production Engineering Undergrad
@@ -162,9 +82,6 @@
           <button onclick="handleCvClick()" id="cvBtn" class="px-6 py-3 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-100 border border-[#E2E8F0] dark:border-slate-800 font-heading font-semibold text-sm transition">
             Download CV
           </button>
-          <button onclick="openCvModal()" class="admin-only items-center gap-1 px-3 py-2 text-xs font-medium rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-            Manage CV
-          </button>
         </div>
       </div>
 
@@ -181,9 +98,6 @@
             <span class="text-xs font-medium text-slate-400 dark:text-slate-500">Profile Photo</span>
           </div>
         </div>
-        <button onclick="openPhotoModal()" class="admin-only mt-3 items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-[#0F172A] dark:text-slate-200 hover:border-[#0D9488] transition">
-          Upload / Change Photo
-        </button>
       </div>
     </section>
 
@@ -195,12 +109,6 @@
           <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Applied engineering, data analysis, and operational case studies.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openCategoryModal()" class="admin-only items-center gap-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-xs font-semibold text-[#0F172A] dark:text-slate-200 hover:border-[#0D9488]">
-            + Manage Categories
-          </button>
-          <button onclick="openProjectModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
-            + Add Project
-          </button>
         </div>
       </div>
 
@@ -223,9 +131,6 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Sector & Domain Focus</h2>
           <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Specialized initiatives across FMCG, Supply Chain, and Industrial Engineering domains.</p>
         </div>
-        <button onclick="openSectorModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
-          + Add Sector Focus
-        </button>
       </div>
 
       <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -242,9 +147,6 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Skills & Tools</h2>
           <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Technical competencies, analytical software, and operational methodologies.</p>
         </div>
-        <button onclick="openSkillCategoryModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
-          + Add Skill Category
-        </button>
       </div>
 
       <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -261,9 +163,6 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Milestones & Certifications</h2>
           <p class="text-sm text-[#475569] dark:text-slate-400 mt-1">Workshops, case competitions, certifications, and academic highlights.</p>
         </div>
-        <button onclick="openMilestoneModal()" class="admin-only items-center gap-1 px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold">
-          + Add Milestone
-        </button>
       </div>
 
       <div id="milestonesTimeline" class="relative border-l-2 border-[#E2E8F0] dark:border-slate-800 ml-3 space-y-8"></div>
@@ -278,21 +177,18 @@
       <div class="space-y-4">
         <div class="flex items-center justify-center gap-3">
           <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">Get in Touch</h2>
-          <button onclick="openContactEditModal()" class="admin-only items-center gap-1 px-2.5 py-1 text-xs font-medium rounded bg-teal-50 dark:bg-teal-950/60 text-[#0D9488] dark:text-teal-400 border border-teal-200 dark:border-teal-800">
-            Edit Links
-          </button>
         </div>
         <p class="text-sm text-[#475569] dark:text-slate-400 leading-relaxed">
           Open to internships, research collaborations, industrial projects, and networking opportunities.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-6 pt-4 text-sm">
-          <a id="contactEmailLink" href="mailto:fahad@example.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 font-medium text-[#0F172A] dark:text-slate-100 hover:border-[#0D9488] dark:hover:border-teal-500 hover:text-[#0D9488] dark:hover:text-teal-400 shadow-xs transition">
+          <a id="contactEmailLink" href="mailto:fahad@example.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 font-medium text-[#0F172A] dark:text-slate-100 hover:border-[#0D9488] dark:hover:border-teal-500 hover:text-[#0D9488] dark:hover:text-teal-400 shadow-sm transition">
             <span class="w-6 h-6 rounded bg-teal-50 dark:bg-teal-950 text-[#0D9488] dark:text-teal-400 flex items-center justify-center">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </span>
             <span id="contactEmailText">fahad@example.com</span>
           </a>
-          <a id="contactLinkedinLink" href="https://linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 font-medium text-[#0F172A] dark:text-slate-100 hover:border-[#0D9488] dark:hover:border-teal-500 hover:text-[#0D9488] dark:hover:text-teal-400 shadow-xs transition">
+          <a id="contactLinkedinLink" href="https://linkedin.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 font-medium text-[#0F172A] dark:text-slate-100 hover:border-[#0D9488] dark:hover:border-teal-500 hover:text-[#0D9488] dark:hover:text-teal-400 shadow-sm transition">
             <span class="w-6 h-6 rounded bg-teal-50 dark:bg-teal-950 text-[#0D9488] dark:text-teal-400 flex items-center justify-center">
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </span>
@@ -311,78 +207,36 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-lg border border-slate-700 transition"></div>
 
   <!-- Generic Modal Backdrop -->
-  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
     <div id="modalContent" class="bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl"></div>
   </div>
 
   <script>
-    // =========================================================================
-    // START: PASTE YOUR PORTFOLIO DATA BELOW (REPLACE THIS ENTIRE OBJECT)
-    // =========================================================================
-    const PORTFOLIO_CONFIG = {
-      pin: "1234",
-      profile: {
-        name: "Md. Abdullah Al Fahad",
-        tagline: "Industrial & Production Engineering Undergrad",
-        bio: "Passionate about data-driven decision making, lean manufacturing systems, and supply chain optimization. Exploring practical solutions across industrial operations and FMCG sectors.",
-        photo: "",
-        cvUrl: "",
-        cvName: ""
-      },
-      contact: {
-        email: "fahad@example.com",
-        linkedin: "https://linkedin.com"
-      },
-      categories: ["All", "Data & Excel", "CAD & Design", "Case Studies"],
-      projects: [],
-      sectors: [],
-      skillCategories: [],
-      milestones: []
-    };
-    // =========================================================================
-    // END: PASTE YOUR PORTFOLIO DATA ABOVE
-    // =========================================================================
-
-    const STORAGE_KEY = "fahad_portfolio_state_v2";
     const THEME_KEY = "fahad_portfolio_theme";
-    let isAdmin = false;
+    const normalize = (c) => ({
+      profile: { name: "", tagline: "", bio: "", photo: "", cvUrl: "", cvName: "", ...c.profile },
+      contact: { email: "", linkedin: "", ...c.contact },
+      categories: c.categories && c.categories.length ? c.categories : ["All"],
+      projects: (c.projects || []).map((p) => ({ ...p, tools: p.tools || [] })),
+      sectors: c.sectors || [],
+      skillCategories: (c.skillCategories || []).map((s) => ({ ...s, skills: s.skills || [] })),
+      milestones: c.milestones || []
+    });
+    // Block javascript:/vbscript: URLs in any link or image coming from the config
+    const safeUrl = (u) => (/^\s*(javascript|vbscript):/i.test(u || "") ? "" : u || "");
+    let state = normalize({});
     let activeCategory = "All";
 
-    // Theme Management (Defaults to System Settings)
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (e) {}
     }
 
-    // Listen for live system theme changes if user hasn't explicitly overridden it
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!localStorage.getItem(THEME_KEY)) {
-        if (e.matches) {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      }
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (err) {}
+      if (!saved) document.documentElement.classList.toggle("dark", e.matches);
     });
-
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          return JSON.parse(saved);
-        } catch (e) {
-          console.error("Failed to parse saved state:", e);
-        }
-      }
-      return JSON.parse(JSON.stringify(PORTFOLIO_CONFIG));
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -391,224 +245,25 @@
       setTimeout(() => toast.classList.add("hidden"), 3200);
     }
 
-    // Shared input class string for modals
-    const inputCls = "w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#0F172A] dark:text-slate-100 focus:outline-none focus:border-[#0D9488]";
-
-    // Admin Authentication
-    function toggleAdminAuth() {
-      if (isAdmin) {
-        lockAdmin();
-        return;
-      }
-      openModal(`
-        <h3 class="text-lg font-bold mb-2">Unlock Admin Mode</h3>
-        <p class="text-xs text-[#475569] dark:text-slate-400 mb-4">Enter your PIN to edit portfolio content (Default PIN: 1234).</p>
-        <form onsubmit="verifyPin(event)" class="space-y-4">
-          <input id="pinInput" type="password" required autofocus placeholder="Enter PIN" class="${inputCls}" />
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg hover:bg-[#0F766E]">Unlock</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function verifyPin(e) {
-      e.preventDefault();
-      const input = document.getElementById("pinInput").value;
-      if (input === state.pin) {
-        isAdmin = true;
-        document.body.classList.add("admin-active");
-        closeModal();
-        showToast("Admin Mode unlocked.");
-      } else {
-        showToast("Incorrect PIN.");
-      }
-    }
-
-    function lockAdmin() {
-      isAdmin = false;
-      document.body.classList.remove("admin-active");
-      showToast("Exited Admin Mode.");
-    }
-
-    function changePin() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Change Admin PIN</h3>
-        <form onsubmit="saveNewPin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">New PIN</label>
-            <input id="newPinInput" type="text" required minlength="4" placeholder="Enter new PIN" class="${inputCls}" />
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save PIN</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveNewPin(e) {
-      e.preventDefault();
-      state.pin = document.getElementById("newPinInput").value.trim();
-      saveState();
-      closeModal();
-      showToast("PIN updated! Remember to click 'Copy for Code' to save permanently.");
-    }
-
-    // Export, Copy for Code & Import
-    function copyConfigForCode() {
-      const codeSnippet = `const PORTFOLIO_CONFIG = ${JSON.stringify(state, null, 2)};`;
-      navigator.clipboard.writeText(codeSnippet).then(() => {
-        showToast("Copied! Paste it over PORTFOLIO_CONFIG in index.html to make permanent.");
-      }).catch(() => {
-        openModal(`
-          <h3 class="text-lg font-bold mb-2">Copy Configuration Code</h3>
-          <p class="text-xs text-[#475569] dark:text-slate-400 mb-3">Copy the code below and replace <code>const PORTFOLIO_CONFIG = ...;</code> in your <code>index.html</code> file:</p>
-          <textarea readonly rows="10" class="w-full p-3 text-xs font-mono bg-slate-50 dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 rounded-lg">${codeSnippet}</textarea>
-          <div class="flex justify-end mt-3">
-            <button onclick="closeModal()" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Done</button>
-          </div>
-        `);
-      });
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "portfolio-data.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Exported portfolio-data.json");
-    }
-
-    function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          state = parsed;
-          saveState();
-          showToast("Portfolio data imported successfully.");
-        } catch (err) {
-          showToast("Invalid JSON file.");
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetLocalDraft() {
-      if (confirm("Reset browser draft to match the hardcoded PORTFOLIO_CONFIG in index.html?")) {
-        localStorage.removeItem(STORAGE_KEY);
-        state = JSON.parse(JSON.stringify(PORTFOLIO_CONFIG));
-        renderAll();
-        showToast("Synced with index.html code.");
-      }
-    }
-
-    // Modal Helpers
     function openModal(html) {
       document.getElementById("modalContent").innerHTML = html;
-      document.getElementById("modalBackdrop").classList.remove("hidden");
+      const bd = document.getElementById("modalBackdrop");
+      bd.classList.remove("hidden");
+      bd.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
     }
 
     function closeModal() {
-      document.getElementById("modalBackdrop").classList.add("hidden");
+      const bd = document.getElementById("modalBackdrop");
+      bd.classList.add("hidden");
+      bd.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
     }
 
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
     document.getElementById("modalBackdrop").addEventListener("click", (e) => {
       if (e.target.id === "modalBackdrop") closeModal();
     });
-
-    // Profile, Photo & CV Editing
-    function openProfileModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Edit Profile Details</h3>
-        <form onsubmit="saveProfile(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Full Name</label>
-            <input id="editName" type="text" value="${escapeHtml(state.profile.name)}" required class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Tagline / Role</label>
-            <input id="editTagline" type="text" value="${escapeHtml(state.profile.tagline)}" required class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Short Bio</label>
-            <textarea id="editBio" rows="3" required class="${inputCls}">${escapeHtml(state.profile.bio)}</textarea>
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Changes</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveProfile(e) {
-      e.preventDefault();
-      state.profile.name = document.getElementById("editName").value.trim();
-      state.profile.tagline = document.getElementById("editTagline").value.trim();
-      state.profile.bio = document.getElementById("editBio").value.trim();
-      saveState();
-      closeModal();
-      showToast("Profile updated.");
-    }
-
-    function openPhotoModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Update Profile Photo</h3>
-        <div class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Upload Image File</label>
-            <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full text-xs text-[#475569] dark:text-slate-400" />
-          </div>
-          <div class="text-center text-xs text-slate-400">— OR —</div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Paste Image URL</label>
-            <input id="photoUrlInput" type="url" value="${escapeHtml(state.profile.photo.startsWith('data:') ? '' : state.profile.photo)}" placeholder="https://..." class="${inputCls}" />
-          </div>
-          <div class="flex justify-between pt-2">
-            <button type="button" onclick="removePhoto()" class="px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg">Remove Photo</button>
-            <div class="flex gap-2">
-              <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-              <button type="button" onclick="savePhotoUrl()" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save URL</button>
-            </div>
-          </div>
-        </div>
-      `);
-    }
-
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.profile.photo = ev.target.result;
-        saveState();
-        closeModal();
-        showToast("Profile photo uploaded.");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function savePhotoUrl() {
-      state.profile.photo = document.getElementById("photoUrlInput").value.trim();
-      saveState();
-      closeModal();
-      showToast("Profile photo updated.");
-    }
-
-    function removePhoto() {
-      state.profile.photo = "";
-      saveState();
-      closeModal();
-      showToast("Profile photo removed.");
-    }
 
     function handleCvClick() {
       if (!state.profile.cvUrl) {
@@ -616,7 +271,7 @@
         return;
       }
       const a = document.createElement("a");
-      a.href = state.profile.cvUrl;
+      a.href = safeUrl(state.profile.cvUrl);
       a.target = "_blank";
       if (state.profile.cvUrl.startsWith("data:")) {
         a.download = state.profile.cvName || "CV.pdf";
@@ -624,206 +279,12 @@
       a.click();
     }
 
-    function openCvModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Manage CV / Resume</h3>
-        <div class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Upload PDF File</label>
-            <input type="file" accept=".pdf" onchange="handleCvUpload(event)" class="w-full text-xs text-[#475569] dark:text-slate-400" />
-          </div>
-          <div class="text-center text-xs text-slate-400">— OR —</div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Google Drive / External CV Link</label>
-            <input id="cvUrlInput" type="url" value="${escapeHtml(state.profile.cvUrl.startsWith('data:') ? '' : state.profile.cvUrl)}" placeholder="https://drive.google.com/..." class="${inputCls}" />
-          </div>
-          <div class="flex justify-between pt-2">
-            <button type="button" onclick="removeCv()" class="px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg">Clear CV</button>
-            <div class="flex gap-2">
-              <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-              <button type="button" onclick="saveCvUrl()" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Link</button>
-            </div>
-          </div>
-        </div>
-      `);
-    }
-
-    function handleCvUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.profile.cvUrl = ev.target.result;
-        state.profile.cvName = file.name;
-        saveState();
-        closeModal();
-        showToast("CV PDF uploaded.");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveCvUrl() {
-      state.profile.cvUrl = document.getElementById("cvUrlInput").value.trim();
-      state.profile.cvName = "CV.pdf";
-      saveState();
-      closeModal();
-      showToast("CV link saved.");
-    }
-
-    function removeCv() {
-      state.profile.cvUrl = "";
-      state.profile.cvName = "";
-      saveState();
-      closeModal();
-      showToast("CV cleared.");
-    }
-
-    // Categories & Projects
-    function openCategoryModal() {
-      const listHtml = state.categories.filter(c => c !== "All").map((cat) => `
-        <div class="flex items-center justify-between py-2 px-3 bg-slate-50 dark:bg-slate-800 rounded-lg border border-[#E2E8F0] dark:border-slate-700">
-          <span class="text-xs font-medium">${escapeHtml(cat)}</span>
-          <button onclick="deleteCategory('${escapeHtml(cat)}')" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
-        </div>
-      `).join("");
-
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Manage Project Categories</h3>
-        <form onsubmit="addCategory(event)" class="flex gap-2 mb-4">
-          <input id="newCatInput" type="text" required placeholder="e.g., Supply Chain, Lean 5S" class="${inputCls}" />
-          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Add</button>
-        </form>
-        <div class="space-y-2 max-h-60 overflow-y-auto">${listHtml}</div>
-        <div class="flex justify-end mt-4">
-          <button onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Close</button>
-        </div>
-      `);
-    }
-
-    function addCategory(e) {
-      e.preventDefault();
-      const val = document.getElementById("newCatInput").value.trim();
-      if (val && !state.categories.includes(val)) {
-        state.categories.push(val);
-        saveState();
-        openCategoryModal();
-      }
-    }
-
-    function deleteCategory(cat) {
-      state.categories = state.categories.filter(c => c !== cat);
-      if (activeCategory === cat) activeCategory = "All";
-      saveState();
-      openCategoryModal();
-    }
-
-    function openProjectModal(index = null) {
-      const isEdit = index !== null;
-      const p = isEdit ? state.projects[index] : {
-        title: "",
-        category: state.categories[1] || "General",
-        image: "",
-        tools: [],
-        impact: "",
-        caseStudy: "",
-        liveLink: ""
-      };
-
-      const catOptions = state.categories.filter(c => c !== "All").map(c =>
-        `<option value="${escapeHtml(c)}" ${p.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`
-      ).join("");
-
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Project" : "Add New Project"}</h3>
-        <form onsubmit="saveProject(event, ${index})" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Project Title *</label>
-            <input id="projTitle" type="text" required value="${escapeHtml(p.title)}" class="${inputCls}" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold mb-1">Category *</label>
-              <select id="projCat" class="${inputCls}">
-                ${catOptions}
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Tools / Tags (comma-separated)</label>
-              <input id="projTools" type="text" value="${escapeHtml(p.tools.join(', '))}" placeholder="Excel, AutoCAD, Lean 5S" class="${inputCls}" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Thumbnail Image (Upload or URL)</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="file" accept="image/*" onchange="handleProjImgUpload(event)" class="text-xs text-[#475569] dark:text-slate-400" />
-              <input id="projImgUrl" type="text" value="${escapeHtml(p.image)}" placeholder="Or paste image URL" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Result / Impact Summary (1–2 lines) *</label>
-            <input id="projImpact" type="text" required value="${escapeHtml(p.impact)}" placeholder="Reduced line downtime by 18% using time-motion study." class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Detailed Case Study</label>
-            <textarea id="projCase" rows="4" placeholder="Problem statement, methodology, analysis, and outcome..." class="${inputCls}">${escapeHtml(p.caseStudy)}</textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Live / External Link (Optional)</label>
-            <input id="projLink" type="url" value="${escapeHtml(p.liveLink)}" placeholder="https://..." class="${inputCls}" />
-          </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Project</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function handleProjImgUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById("projImgUrl").value = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveProject(e, index) {
-      e.preventDefault();
-      const obj = {
-        title: document.getElementById("projTitle").value.trim(),
-        category: document.getElementById("projCat").value,
-        image: document.getElementById("projImgUrl").value.trim(),
-        tools: document.getElementById("projTools").value.split(",").map(t => t.trim()).filter(Boolean),
-        impact: document.getElementById("projImpact").value.trim(),
-        caseStudy: document.getElementById("projCase").value.trim(),
-        liveLink: document.getElementById("projLink").value.trim()
-      };
-      if (index !== null) {
-        state.projects[index] = obj;
-      } else {
-        state.projects.unshift(obj);
-      }
-      saveState();
-      closeModal();
-      showToast("Project saved.");
-    }
-
-    function deleteProject(index) {
-      if (confirm("Delete this project?")) {
-        state.projects.splice(index, 1);
-        saveState();
-        showToast("Project deleted.");
-      }
-    }
-
     function viewProjectDetails(index) {
       const p = state.projects[index];
       const tagsHtml = p.tools.map(t => `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-teal-50 dark:bg-teal-950/70 text-[#0D9488] dark:text-teal-400">${escapeHtml(t)}</span>`).join("");
       openModal(`
         <div class="space-y-4">
-          ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-52 object-cover rounded-xl border border-[#E2E8F0] dark:border-slate-800" />` : ""}
+          ${p.image ? `<img loading="lazy" decoding="async" src="${escapeHtml(safeUrl(p.image))}" alt="${escapeHtml(p.title)}" class="w-full h-52 object-cover rounded-xl border border-[#E2E8F0] dark:border-slate-800" />` : ""}
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-teal-400">${escapeHtml(p.category)}</span>
             <h3 class="text-xl font-bold mt-1">${escapeHtml(p.title)}</h3>
@@ -840,233 +301,11 @@
           ` : ""}
           ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${tagsHtml}</div>` : ""}
           <div class="flex items-center justify-between pt-4 border-t border-[#E2E8F0] dark:border-slate-800">
-            ${p.liveLink ? `<a href="${escapeHtml(p.liveLink)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E]">Open External Link &rarr;</a>` : `<span></span>`}
+            ${p.liveLink ? `<a href="${escapeHtml(safeUrl(p.liveLink))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E]">Open External Link &rarr;</a>` : `<span></span>`}
             <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Close</button>
           </div>
         </div>
       `);
-    }
-
-    // Sector & Domain Focus
-    function openSectorModal(index = null) {
-      const isEdit = index !== null;
-      const s = isEdit ? state.sectors[index] : {
-        sectorName: "",
-        focusArea: "",
-        initiatives: "",
-        link: ""
-      };
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Sector Focus" : "Add Sector / Domain Focus"}</h3>
-        <form onsubmit="saveSector(event, ${index})" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Sector / Industry Name *</label>
-            <input id="secName" type="text" required value="${escapeHtml(s.sectorName)}" placeholder="e.g., FMCG Supply Chain & Distribution" class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Focus Area / Role *</label>
-            <input id="secRole" type="text" required value="${escapeHtml(s.focusArea)}" placeholder="e.g., Inventory Optimization & Demand Forecasting" class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Key Initiatives / Work Done *</label>
-            <textarea id="secWork" rows="4" required placeholder="Describe your work, plant visits, research, or process improvements in this sector..." class="${inputCls}">${escapeHtml(s.initiatives)}</textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Related Document / Link (Optional)</label>
-            <input id="secLink" type="url" value="${escapeHtml(s.link)}" placeholder="https://..." class="${inputCls}" />
-          </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Sector</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveSector(e, index) {
-      e.preventDefault();
-      const obj = {
-        sectorName: document.getElementById("secName").value.trim(),
-        focusArea: document.getElementById("secRole").value.trim(),
-        initiatives: document.getElementById("secWork").value.trim(),
-        link: document.getElementById("secLink").value.trim()
-      };
-      if (index !== null) {
-        state.sectors[index] = obj;
-      } else {
-        state.sectors.push(obj);
-      }
-      saveState();
-      closeModal();
-      showToast("Sector focus saved.");
-    }
-
-    function deleteSector(index) {
-      if (confirm("Delete this sector entry?")) {
-        state.sectors.splice(index, 1);
-        saveState();
-        showToast("Sector deleted.");
-      }
-    }
-
-    // Skills & Tools
-    function openSkillCategoryModal(index = null) {
-      const isEdit = index !== null;
-      const cat = isEdit ? state.skillCategories[index] : { title: "", skills: [] };
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Skill Category" : "Add Skill Category"}</h3>
-        <form onsubmit="saveSkillCategory(event, ${index})" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Category Title *</label>
-            <input id="skillCatTitle" type="text" required value="${escapeHtml(cat.title)}" placeholder="e.g., Data & Analytics" class="${inputCls}" />
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Category</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveSkillCategory(e, index) {
-      e.preventDefault();
-      const title = document.getElementById("skillCatTitle").value.trim();
-      if (index !== null) {
-        state.skillCategories[index].title = title;
-      } else {
-        state.skillCategories.push({ title, skills: [] });
-      }
-      saveState();
-      closeModal();
-      showToast("Skill category saved.");
-    }
-
-    function deleteSkillCategory(index) {
-      if (confirm("Delete this skill category and all skills inside it?")) {
-        state.skillCategories.splice(index, 1);
-        saveState();
-        showToast("Skill category deleted.");
-      }
-    }
-
-    function openAddSkillModal(catIndex) {
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Add Skills to "${escapeHtml(state.skillCategories[catIndex].title)}"</h3>
-        <form onsubmit="addSkillsToCategory(event, ${catIndex})" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Skill Name(s) — separate multiple with commas</label>
-            <input id="newSkillNames" type="text" required autofocus placeholder="e.g., Excel (Pivot Tables), Power BI, SQL" class="${inputCls}" />
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Add Skill(s)</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function addSkillsToCategory(e, catIndex) {
-      e.preventDefault();
-      const raw = document.getElementById("newSkillNames").value;
-      const items = raw.split(",").map(s => s.trim()).filter(Boolean);
-      state.skillCategories[catIndex].skills.push(...items);
-      saveState();
-      closeModal();
-      showToast("Skill(s) added.");
-    }
-
-    function removeSkillBadge(catIndex, skillIndex) {
-      state.skillCategories[catIndex].skills.splice(skillIndex, 1);
-      saveState();
-    }
-
-    // Milestones & Certifications
-    function openMilestoneModal(index = null) {
-      const isEdit = index !== null;
-      const m = isEdit ? state.milestones[index] : { year: "", title: "", organization: "", description: "" };
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">${isEdit ? "Edit Milestone" : "Add Milestone / Certification"}</h3>
-        <form onsubmit="saveMilestone(event, ${index})" class="space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold mb-1">Year / Date *</label>
-              <input id="msYear" type="text" required value="${escapeHtml(m.year)}" placeholder="e.g., 2026" class="${inputCls}" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold mb-1">Title *</label>
-              <input id="msTitle" type="text" required value="${escapeHtml(m.title)}" placeholder="e.g., Lean Six Sigma Yellow Belt" class="${inputCls}" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Organization / Event *</label>
-            <input id="msOrg" type="text" required value="${escapeHtml(m.organization)}" placeholder="e.g., BUET / IPE Club" class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Short Description</label>
-            <textarea id="msDesc" rows="3" placeholder="Brief summary of achievement or takeaway..." class="${inputCls}">${escapeHtml(m.description)}</textarea>
-          </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Milestone</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveMilestone(e, index) {
-      e.preventDefault();
-      const obj = {
-        year: document.getElementById("msYear").value.trim(),
-        title: document.getElementById("msTitle").value.trim(),
-        organization: document.getElementById("msOrg").value.trim(),
-        description: document.getElementById("msDesc").value.trim()
-      };
-      if (index !== null) {
-        state.milestones[index] = obj;
-      } else {
-        state.milestones.unshift(obj);
-      }
-      saveState();
-      closeModal();
-      showToast("Milestone saved.");
-    }
-
-    function deleteMilestone(index) {
-      if (confirm("Delete this milestone?")) {
-        state.milestones.splice(index, 1);
-        saveState();
-        showToast("Milestone deleted.");
-      }
-    }
-
-    // Contact Links
-    function openContactEditModal() {
-      openModal(`
-        <h3 class="text-lg font-bold mb-4">Edit Contact Links</h3>
-        <form onsubmit="saveContactLinks(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Email Address</label>
-            <input id="editEmail" type="email" required value="${escapeHtml(state.contact.email)}" class="${inputCls}" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">LinkedIn Profile URL</label>
-            <input id="editLinkedin" type="url" required value="${escapeHtml(state.contact.linkedin)}" class="${inputCls}" />
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#475569] dark:text-slate-400 rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0D9488] text-white rounded-lg">Save Links</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveContactLinks(e) {
-      e.preventDefault();
-      state.contact.email = document.getElementById("editEmail").value.trim();
-      state.contact.linkedin = document.getElementById("editLinkedin").value.trim();
-      saveState();
-      closeModal();
-      showToast("Contact links updated.");
     }
 
     function escapeHtml(str) {
@@ -1079,7 +318,6 @@
         .replace(/'/g, "&#039;");
     }
 
-    // Render Engine
     function renderAll() {
       // Profile
       document.getElementById("navName").textContent = state.profile.name;
@@ -1092,7 +330,7 @@
       const photoEl = document.getElementById("heroPhoto");
       const photoPlaceholder = document.getElementById("heroPhotoPlaceholder");
       if (state.profile.photo) {
-        photoEl.src = state.profile.photo;
+        photoEl.src = safeUrl(state.profile.photo);
         photoEl.classList.remove("hidden");
         photoPlaceholder.classList.add("hidden");
       } else {
@@ -1105,16 +343,16 @@
       emailLink.href = `mailto:${state.contact.email}`;
       document.getElementById("contactEmailText").textContent = state.contact.email;
       const liLink = document.getElementById("contactLinkedinLink");
-      liLink.href = state.contact.linkedin;
+      liLink.href = safeUrl(state.contact.linkedin);
 
       // Filter Bar
       const filterBar = document.getElementById("projectFilterBar");
       filterBar.innerHTML = state.categories.map(cat => {
         const active = cat === activeCategory;
         return `
-          <button onclick="setFilter('${escapeHtml(cat)}')" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${
+          <button data-filter="${escapeHtml(cat)}" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${
             active
-              ? "bg-[#0D9488] text-white shadow-xs"
+              ? "bg-[#0D9488] text-white shadow-sm"
               : "bg-white dark:bg-slate-900 text-[#475569] dark:text-slate-300 border border-[#E2E8F0] dark:border-slate-800 hover:border-[#0D9488] dark:hover:border-teal-500"
           }">
             ${escapeHtml(cat)}
@@ -1136,10 +374,10 @@
       } else {
         projectsEmpty.classList.add("hidden");
         projectsGrid.innerHTML = filteredProjects.map(p => `
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-md hover:border-teal-200 dark:hover:border-teal-800 transition flex flex-col justify-between group">
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-teal-200 dark:hover:border-teal-800 transition flex flex-col justify-between group">
             <div onclick="viewProjectDetails(${p._idx})" class="cursor-pointer">
               ${p.image
-                ? `<div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-[#E2E8F0] dark:border-slate-800"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>`
+                ? `<div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-[#E2E8F0] dark:border-slate-800"><img loading="lazy" decoding="async" src="${escapeHtml(safeUrl(p.image))}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" /></div>`
                 : `<div class="h-36 bg-slate-50 dark:bg-slate-800/60 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-center text-xs font-medium text-slate-400 dark:text-slate-500">${escapeHtml(p.category)}</div>`
               }
               <div class="p-5 space-y-3">
@@ -1155,10 +393,6 @@
             </div>
             <div class="px-5 py-3 bg-slate-50/70 dark:bg-slate-800/40 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
               <button onclick="viewProjectDetails(${p._idx})" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">View Case Study &rarr;</button>
-              <div class="admin-only items-center gap-2">
-                <button onclick="openProjectModal(${p._idx})" class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
-                <button onclick="deleteProject(${p._idx})" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
-              </div>
             </div>
           </div>
         `).join("");
@@ -1173,19 +407,15 @@
       } else {
         sectorsEmpty.classList.add("hidden");
         sectorsGrid.innerHTML = state.sectors.map((s, idx) => `
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="flex items-start justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/70 text-[#0D9488] dark:text-teal-400 text-xs font-bold">${escapeHtml(s.sectorName)}</span>
-                <div class="admin-only items-center gap-2">
-                  <button onclick="openSectorModal(${idx})" class="text-xs text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
-                  <button onclick="deleteSector(${idx})" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
-                </div>
               </div>
               <h3 class="text-base font-bold text-[#0F172A] dark:text-white pt-1">${escapeHtml(s.focusArea)}</h3>
               <p class="text-sm text-[#475569] dark:text-slate-400 leading-relaxed whitespace-pre-line">${escapeHtml(s.initiatives)}</p>
             </div>
-            ${s.link ? `<div><a href="${escapeHtml(s.link)}" target="_blank" rel="noopener" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">View Related Work &rarr;</a></div>` : ""}
+            ${s.link ? `<div><a href="${escapeHtml(safeUrl(s.link))}" target="_blank" rel="noopener" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">View Related Work &rarr;</a></div>` : ""}
           </div>
         `).join("");
       }
@@ -1199,14 +429,9 @@
       } else {
         skillsEmpty.classList.add("hidden");
         skillsGrid.innerHTML = state.skillCategories.map((cat, cIdx) => `
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-xs space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-6 shadow-sm space-y-4">
             <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-slate-800 pb-3">
               <h3 class="text-base font-bold text-[#0F172A] dark:text-white">${escapeHtml(cat.title)}</h3>
-              <div class="admin-only items-center gap-2">
-                <button onclick="openAddSkillModal(${cIdx})" class="text-xs font-semibold text-[#0D9488] dark:text-teal-400 hover:underline">+ Skill</button>
-                <button onclick="openSkillCategoryModal(${cIdx})" class="text-xs text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
-                <button onclick="deleteSkillCategory(${cIdx})" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Del</button>
-              </div>
             </div>
             <div class="flex flex-wrap gap-2">
               ${cat.skills.length === 0
@@ -1214,7 +439,6 @@
                 : cat.skills.map((sk, sIdx) => `
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700">
                     ${escapeHtml(sk)}
-                    <button onclick="removeSkillBadge(${cIdx}, ${sIdx})" class="admin-only text-rose-500 hover:text-rose-700 font-bold ml-1">&times;</button>
                   </span>
                 `).join("")
               }
@@ -1236,13 +460,9 @@
         msTimeline.innerHTML = state.milestones.map((m, idx) => `
           <div class="relative pl-6">
             <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#0D9488] border-4 border-[#F8FAFC] dark:border-slate-950"></span>
-            <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-xs space-y-1.5">
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-[#E2E8F0] dark:border-slate-800 p-5 shadow-sm space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-[#0D9488] dark:text-teal-400">${escapeHtml(m.year)}</span>
-                <div class="admin-only items-center gap-2">
-                  <button onclick="openMilestoneModal(${idx})" class="text-xs text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white">Edit</button>
-                  <button onclick="deleteMilestone(${idx})" class="text-xs text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
-                </div>
               </div>
               <h3 class="text-base font-bold text-[#0F172A] dark:text-white">${escapeHtml(m.title)}</h3>
               <p class="text-xs font-medium text-[#475569] dark:text-slate-400">${escapeHtml(m.organization)}</p>
@@ -1253,12 +473,41 @@
       }
     }
 
+    document.getElementById("projectFilterBar").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (b) setFilter(b.dataset.filter);
+    });
+
     function setFilter(cat) {
       activeCategory = cat;
       renderAll();
     }
 
-    renderAll();
+    if (window.parent !== window) {
+      // Embedded in editor.html: the editor pushes the config in for live preview.
+      window.addEventListener("message", (e) => {
+        if (e.source !== window.parent || !e.data) return;
+        if (e.data.type === "portfolio-config") {
+          state = normalize(e.data.config);
+          if (!state.categories.includes(activeCategory)) activeCategory = "All";
+          renderAll();
+        } else if (e.data.type === "portfolio-theme") {
+          document.documentElement.classList.toggle("dark", !!e.data.dark);
+        }
+      });
+      window.parent.postMessage({ type: "portfolio-ready" }, "*");
+    } else {
+      fetch("config.json", { cache: "no-cache" })
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((c) => { state = normalize(c); renderAll(); })
+        .catch(() => {
+          renderAll(); // still show the default layout and empty-state cards
+          const b = document.createElement("div");
+          b.className = "p-3 text-center text-sm bg-amber-100 text-amber-900";
+          b.textContent = "Couldn't load config.json. Keep it next to index.html and open the site through a web server (not by double-clicking the file).";
+          document.body.prepend(b);
+        });
+    }
   </script>
 </body>
 </html>
