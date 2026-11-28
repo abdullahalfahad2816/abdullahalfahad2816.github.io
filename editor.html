@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio Editor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/tailwindcss">
+  .i{@apply w-full px-2.5 py-1.5 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:border-teal-600}
+  .l{@apply block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1}
+  .b{@apply px-2.5 py-1.5 rounded-md text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100}
+  .bp{@apply px-2.5 py-1.5 rounded-md text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white}
+  details>summary{list-style:none} details>summary::-webkit-details-marker{display:none}
+</style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 h-screen flex flex-col" style="font-family:system-ui,sans-serif">
+
+<header class="flex flex-wrap items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+  <h1 class="font-bold mr-2">Portfolio Editor</h1>
+  <span id="size" class="text-xs text-slate-500 mr-auto"></span>
+  <button class="bp" id="dl">Download config.json</button>
+  <button class="b" id="copyJson">Copy JSON</button>
+  <button class="b" id="imp">Open config.json…</button>
+  <input type="file" id="impFile" accept=".json,application/json" class="hidden" />
+  <button class="b" id="reset">Reset</button>
+</header>
+
+<div class="flex-1 min-h-0 grid grid-rows-2 lg:grid-rows-1 lg:grid-cols-[430px_1fr]">
+  <aside id="ed" class="overflow-y-auto p-3 space-y-2 border-r border-slate-200 dark:border-slate-800"></aside>
+  <section class="flex flex-col min-h-0 min-w-0">
+    <div class="flex items-center gap-2 px-3 py-2 text-xs">
+      <span class="font-semibold">Live preview</span>
+      <button class="b" id="devD">Desktop</button>
+      <button class="b" id="devM">Mobile</button>
+      <button class="b" id="thm">Toggle dark / light</button>
+      <span id="warn" class="hidden text-amber-600">Preview needs index.html in the same folder as this file.</span>
+    </div>
+    <div class="flex-1 min-h-0 flex justify-center px-3 pb-3">
+      <iframe id="fr" src="index.html" class="h-full w-full bg-white rounded-lg border border-slate-300 dark:border-slate-700 transition-all" style="max-width:100%"></iframe>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 hidden bg-slate-900 text-white text-xs px-4 py-2 rounded-lg shadow-lg"></div>
+
+<script>
+const KEY = "portfolio_editor_draft_v1";
+const D = {
+  profile: { name: "Md. Abdullah Al Fahad", tagline: "Industrial & Production Engineering Undergrad",
+    bio: "Passionate about data-driven decision making, lean manufacturing systems, and supply chain optimization. Exploring practical solutions across industrial operations and FMCG sectors.",
+    photo: "", cvUrl: "", cvName: "" },
+  contact: { email: "fahad@example.com", linkedin: "https://linkedin.com" },
+  categories: ["All", "Data & Excel", "CAD & Design", "Case Studies"],
+  projects: [], sectors: [], skillCategories: [], milestones: []
+};
+const cl = o => JSON.parse(JSON.stringify(o));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function norm(c) {
+  c = c || {}; const d = cl(D);
+  const cats = (c.categories && c.categories.length ? c.categories : d.categories).slice();
+  if (!cats.includes("All")) cats.unshift("All");
+  return { profile: { ...d.profile, ...c.profile }, contact: { ...d.contact, ...c.contact }, categories: cats,
+    projects: (c.projects || []).map(p => ({ ...p, tools: p.tools || [] })),
+    sectors: c.sectors || [], skillCategories: (c.skillCategories || []).map(s => ({ ...s, skills: s.skills || [] })),
+    milestones: c.milestones || [] };
+}
+let S; try { S = norm(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = norm(null); }
+const open = new Set(["profile"]);
+
+const get = p => p.split(".").reduce((o, k) => o?.[k], S);
+function set(p, v) { const k = p.split("."); const last = k.pop(); k.reduce((o, x) => o[x], S)[last] = v; }
+
+// ---------- field builders ----------
+function inp(lab, p, o = {}) {
+  const v = get(p), val = o.list ? (v || []).join(", ") : (v ?? "");
+  const a = `class="i" data-p="${p}" ${o.list ? "data-list" : ""} placeholder="${esc(o.ph || "")}"`;
+  return `<label class="block"><span class="l">${lab}</span>` +
+    (o.area ? `<textarea rows="${o.area}" ${a}>${esc(val)}</textarea>` : `<input type="text" value="${esc(val)}" ${a}>`) + `</label>`;
+}
+function media(lab, p, kind) {
+  const v = get(p) || "", d = v.startsWith("data:");
+  return `<div><span class="l">${lab}</span>
+    ${kind === "img" && v ? `<img src="${esc(v)}" class="h-20 rounded mb-2 border border-slate-300">` : ""}
+    ${kind === "cv" && d ? `<p class="text-xs mb-1 text-teal-600">PDF embedded: ${esc(S.profile.cvName)}</p>` : ""}
+    <input type="text" class="i mb-1.5" data-p="${p}" value="${d ? "" : esc(v)}" placeholder="Paste a URL…">
+    <div class="flex gap-2 items-center"><input type="file" accept="${kind === "img" ? "image/*" : ".pdf"}" data-file="${p}" data-kind="${kind}" class="text-xs flex-1 min-w-0">
+    <button class="b" data-act="clr" data-p="${p}">Clear</button></div></div>`;
+}
+function sec(id, title, body) {
+  return `<details data-k="${id}" ${open.has(id) ? "open" : ""} class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+    <summary class="px-3 py-2.5 font-semibold text-sm cursor-pointer">${title}</summary><div class="p-3 pt-1 space-y-2.5">${body}</div></details>`;
+}
+function item(L, i, title, body) {
+  const k = L + i;
+  return `<details data-k="${k}" ${open.has(k) ? "open" : ""} class="rounded-md border border-slate-200 dark:border-slate-700">
+    <summary class="flex items-center gap-1.5 px-2.5 py-2 cursor-pointer text-sm"><span class="flex-1 truncate">${esc(title) || "(untitled)"}</span>
+    <button class="b" data-act="mv" data-l="${L}" data-i="${i}" data-d="-1" title="Move up" aria-label="Move up">↑</button><button class="b" data-act="mv" data-l="${L}" data-i="${i}" data-d="1" title="Move down" aria-label="Move down">↓</button>
+    <button class="b" data-act="del" data-l="${L}" data-i="${i}" title="Delete" aria-label="Delete">✕</button></summary>
+    <div class="p-2.5 space-y-2.5 border-t border-slate-200 dark:border-slate-700">${body}</div></details>`;
+}
+const add = (L, txt) => `<button class="bp w-full" data-act="add" data-l="${L}">+ ${txt}</button>`;
+
+function render() {
+  const cats = S.categories.filter(c => c !== "All");
+  ed = $("ed");
+  const y = ed.scrollTop;
+  ed.innerHTML =
+    sec("profile", "Profile", inp("Full name", "profile.name") + inp("Tagline", "profile.tagline") + inp("Bio", "profile.bio", { area: 4 }) +
+      media("Profile photo", "profile.photo", "img") + media("CV (link or PDF upload)", "profile.cvUrl", "cv")) +
+    sec("contact", "Contact links", inp("Email", "contact.email") + inp("LinkedIn URL", "contact.linkedin")) +
+    sec("cats", "Project categories", cats.map(c => `<div class="flex gap-2"><input class="i" value="${esc(c)}" data-rename="${esc(c)}">
+      <button class="b" data-act="delcat" data-c="${esc(c)}" title="Delete category" aria-label="Delete category">✕</button></div>`).join("") + `<button class="bp w-full" data-act="addcat">+ Add category</button>`) +
+    sec("projects", `Projects (${S.projects.length})`, add("projects", "Add project") + S.projects.map((p, i) => item("projects", i, p.title,
+      inp("Title", `projects.${i}.title`) +
+      `<label class="block"><span class="l">Category</span><select class="i" data-p="projects.${i}.category">${[...new Set([...cats, p.category].filter(Boolean))].map(c => `<option ${c === p.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>` +
+      inp("Tools / tags (comma-separated)", `projects.${i}.tools`, { list: 1 }) + media("Thumbnail image", `projects.${i}.image`, "img") +
+      inp("Impact summary (1–2 lines)", `projects.${i}.impact`) + inp("Detailed case study", `projects.${i}.caseStudy`, { area: 5 }) +
+      inp("External link (optional)", `projects.${i}.liveLink`))).join("")) +
+    sec("sectors", `Sector & domain focus (${S.sectors.length})`, add("sectors", "Add sector") + S.sectors.map((s, i) => item("sectors", i, s.sectorName,
+      inp("Sector / industry", `sectors.${i}.sectorName`) + inp("Focus area / role", `sectors.${i}.focusArea`) +
+      inp("Key initiatives", `sectors.${i}.initiatives`, { area: 4 }) + inp("Related link (optional)", `sectors.${i}.link`))).join("")) +
+    sec("skills", `Skills & tools (${S.skillCategories.length})`, add("skillCategories", "Add skill category") + S.skillCategories.map((s, i) => item("skillCategories", i, s.title,
+      inp("Category title", `skillCategories.${i}.title`) + inp("Skills (comma-separated)", `skillCategories.${i}.skills`, { list: 1, area: 2, ph: "Excel, Power BI, SQL" }))).join("")) +
+    sec("milestones", `Milestones & certifications (${S.milestones.length})`, add("milestones", "Add milestone") + S.milestones.map((m, i) => item("milestones", i, m.title,
+      inp("Year / date", `milestones.${i}.year`) + inp("Title", `milestones.${i}.title`) + inp("Organization / event", `milestones.${i}.organization`) +
+      inp("Description", `milestones.${i}.description`, { area: 3 }))).join(""));
+  ed.scrollTop = y;
+}
+let ed;
+const NEW = {
+  projects: () => ({ title: "New project", category: S.categories[1] || "", image: "", tools: [], impact: "", caseStudy: "", liveLink: "" }),
+  sectors: () => ({ sectorName: "New sector", focusArea: "", initiatives: "", link: "" }),
+  skillCategories: () => ({ title: "New category", skills: [] }),
+  milestones: () => ({ year: String(new Date().getFullYear()), title: "New milestone", organization: "", description: "" })
+};
+const front = { projects: 1, milestones: 1 }; // newest first, matching the site
+
+// ---------- events ----------
+document.addEventListener("input", e => {
+  const el = e.target, p = el.dataset.p; if (!p) return;
+  set(p, "list" in el.dataset ? el.value.split(",").map(s => s.trim()).filter(Boolean) : el.value);
+  const t = el.closest("details[data-k]")?.querySelector("summary span"); // keep list titles live
+  if (t && /\.(title|sectorName)$/.test(p) && el.closest("details").dataset.k.match(/\d+$/)) t.textContent = el.value || "(untitled)";
+  sync();
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.rename !== undefined) {
+    const o = el.dataset.rename, n = el.value.trim();
+    if (n && n !== o && !S.categories.includes(n)) { S.categories = S.categories.map(c => c === o ? n : c); S.projects.forEach(p => { if (p.category === o) p.category = n; }); }
+    render(); sync();
+  } else if (el.dataset.file) {
+    const f = el.files[0]; if (!f) return; const p = el.dataset.file, r = new FileReader();
+    if (el.dataset.kind === "cv") { r.onload = () => { set(p, r.result); S.profile.cvName = f.name; render(); sync(); toast("PDF embedded — large PDFs bloat the config; a link is lighter."); }; r.readAsDataURL(f); }
+    else { r.onload = () => { const im = new Image(); im.onload = () => {
+      const k = Math.min(1, (p === "profile.photo" ? 800 : 1000) / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = im.width * k; c.height = im.height * k; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      set(p, c.toDataURL("image/jpeg", .82)); render(); sync(); }; im.src = r.result; }; r.readAsDataURL(f); }
+  }
+});
+document.addEventListener("toggle", e => { const k = e.target.dataset?.k; if (k) e.target.open ? open.add(k) : open.delete(k); }, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return; e.preventDefault();
+  const d = b.dataset, L = d.l, i = +d.i;
+  if (d.act === "add") { front[L] ? S[L].unshift(NEW[L]()) : S[L].push(NEW[L]()); open.add(L + (front[L] ? 0 : S[L].length - 1)); }
+  else if (d.act === "del") { if (!confirm("Delete this entry?")) return; S[L].splice(i, 1); open.clear(); open.add(L === "projects" ? "projects" : L === "skillCategories" ? "skills" : L); }
+  else if (d.act === "mv") { const j = i + +d.d; if (j < 0 || j >= S[L].length) return; [S[L][i], S[L][j]] = [S[L][j], S[L][i]]; open.delete(L + i); open.delete(L + j); }
+  else if (d.act === "addcat") S.categories.push("New category " + S.categories.length);
+  else if (d.act === "delcat") {
+    const n = S.projects.filter(p => p.category === d.c).length;
+    if (n && !confirm(`${n} project(s) use "${d.c}". They'll only appear under "All" until you pick a new category. Delete anyway?`)) return;
+    S.categories = S.categories.filter(c => c !== d.c);
+  }
+  else if (d.act === "clr") { set(d.p, ""); if (d.p === "profile.cvUrl") S.profile.cvName = ""; }
+  render(); sync();
+});
+
+// ---------- preview + output ----------
+const fr = $("fr"); let dark = matchMedia("(prefers-color-scheme: dark)").matches, ready = false;
+const post = m => fr.contentWindow && fr.contentWindow.postMessage(m, "*");
+addEventListener("message", e => { if (e.data?.type === "portfolio-ready") { ready = true; $("warn").classList.add("hidden"); post({ type: "portfolio-config", config: S }); post({ type: "portfolio-theme", dark }); } });
+setTimeout(() => { if (!ready) $("warn").classList.remove("hidden"); }, 2500);
+$("thm").onclick = () => { dark = !dark; post({ type: "portfolio-theme", dark }); };
+$("devD").onclick = () => fr.style.maxWidth = "100%";
+$("devM").onclick = () => fr.style.maxWidth = "390px";
+
+let st, warned = false;
+function sync() {
+  clearTimeout(st);
+  st = setTimeout(() => {
+    post({ type: "portfolio-config", config: S });
+    const json = JSON.stringify(S, null, 2), kb = Math.round(json.length / 1024);
+    $("size").textContent = `Config: ${kb} KB${kb > 1500 ? " — large, consider image/PDF links" : ""}`;
+    try { localStorage.setItem(KEY, json); } catch (e) {
+      if (!warned) { warned = true; toast("Draft is too big to auto-save in this browser — use Download JSON to keep your work."); }
+    }
+  }, 120);
+}
+fr.addEventListener("load", () => sync());
+let tt; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.remove("hidden"); clearTimeout(tt); tt = setTimeout(() => t.classList.add("hidden"), 3000); }
+async function copy(t, m) {
+  try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast(m);
+}
+$("copyJson").onclick = () => copy(JSON.stringify(S, null, 2), "JSON copied.");
+$("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" })); a.download = "config.json"; a.click(); URL.revokeObjectURL(a.href); };
+$("reset").onclick = () => { if (confirm("Discard all edits and reset to the starter content?")) { S = norm(null); open.clear(); render(); sync(); } };
+$("imp").onclick = () => $("impFile").click();
+$("impFile").onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  try { S = norm(JSON.parse(await f.text())); open.clear(); open.add("profile"); render(); sync(); toast("config.json loaded."); }
+  catch (err) { toast("That file isn't valid JSON."); }
+};
+
+render(); sync();
+</script>
+</body>
+</html>
